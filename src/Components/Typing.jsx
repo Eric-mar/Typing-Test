@@ -17,7 +17,7 @@ function Typing() {
     const charRef = useRef([])
 
  useEffect(()=>{
-     setText(faker.lorem.paragraph(10))
+     setText(faker.lorem.paragraph(30))
  },[])
 
     useEffect(()=>{
@@ -43,8 +43,8 @@ function Typing() {
   
 
 // handling inputs where the inputs bix will not be seen but only characters
-    const handleInput = (e)=>{
-       const userinput=e.target.value
+const handleInput = (e)=>{
+const userinput=e.target.value
 setInput(userinput)
 if(!isTyping) setIsTyping(true)
 
@@ -64,9 +64,19 @@ if(!isTyping) setIsTyping(true)
     }
     newindex=charIndex + 1
     setCharIndex(newindex)
+ 
+     // Adding WPM and CPM 
 
+    const correctChars = newindex - newMistakes
+    setCPM(correctChars)
+    
+    const timeSpent = maxTime - timeLeft
+    const wpm = timeSpent > 0 ? math.round((correctChars/5/timeSpent) * 60) : 0
+    setWPM(wpm)
 
     }
+   
+
 
 
 
@@ -77,7 +87,7 @@ if(!isTyping) setIsTyping(true)
             ref={inputRef}
             value={input}
             />
-             {text.split("").map((char,index)=>(
+             {text.split('').map((char,index)=>(
                 <span key={index} ref={(e) => (charRef.current[index] = e )} className='border-b-2-blue-500 '> {char} </span>
              ))}
         </div>
