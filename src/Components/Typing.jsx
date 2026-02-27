@@ -24,13 +24,47 @@ function Typing() {
         inputRef.current.focus()
 
     },[])
+    // handling the timer
 
-    
+    useEffect( ()=>{
+        if(!isTyping) return 
+        const timer = setInterval(()=>{
+                    setTimeLeft((prev)=>{
+                        if(prev<=1){
+                            clearInterval(timer)
+                            return 0
+                        }
+                        return prev - 1
+                    })},1000)
+                    return ()=>clearInterval(timer)
+                 } ,[isTyping])
+
+
+  
 
 // handling inputs where the inputs bix will not be seen but only characters
     const handleInput = (e)=>{
-        const characters = charRef.current
-        const currentChar = charRef.current[charIndex]
+       const userinput=e.target.value
+setInput(userinput)
+if(!isTyping) setIsTyping(true)
+
+    if (charIndex>=text.length || timeLeft === 0) return 0
+    const characters = charRef.current
+    const typedChar = userinput[charIndex]
+    const originalChar = text[charIndex]
+
+    let newMistakes = mistakes
+    let newindex = charIndex
+    if(typedChar === originalChar){
+        characters[charIndex]?.classList.add("bg-green-600")
+    }else{
+        characters[charIndex]?.classList.add("bg-red-500")
+       newMistakes = mistakes +1
+        setMistakes(newMistakes)
+    }
+    newindex=charIndex + 1
+    setCharIndex(newindex)
+
 
     }
 
@@ -40,7 +74,9 @@ function Typing() {
     <div className='grid place-content-center bg-orange-400 font-normal grid-rows-2 gap-3   '>
         <div className=' text-2xl '>
             <input type="text" className='z-[-999] opacity-0 absolute  '  onChange={handleInput} 
-            ref={inputRef}/>
+            ref={inputRef}
+            value={input}
+            />
              {text.split("").map((char,index)=>(
                 <span key={index} ref={(e) => (charRef.current[index] = e )} className='border-b-2-blue-500 '> {char} </span>
              ))}
@@ -55,5 +91,6 @@ function Typing() {
     </div>
   )
 }
+
 
 export default Typing
